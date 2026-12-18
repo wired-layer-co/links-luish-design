@@ -60,6 +60,8 @@ main { width: min(100%, 28rem); text-align: center }
   transform: rotate(20deg);
 }
 h1 {
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(90 27 0 / 48%);
   font-size: clamp(2rem, 10vw, 3.15rem);
   font-weight: 800;
   line-height: 1.12;
