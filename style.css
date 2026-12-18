@@ -79,7 +79,7 @@ p {
 }
 p::before, p::after { content: ""; width: 26px; height: 2px; background: currentColor }
 nav { display: grid; gap: 15px; margin: clamp(24px, 4svh, 38px) 0 24px }
-a {
+nav a {
   display: flex;
   align-items: center;
   gap: clamp(12px, 4vw, 18px);
@@ -96,16 +96,21 @@ a {
   text-decoration: none;
   text-align: left;
 }
-a img { width: 28px }
-a::after {
+nav a img { width: 28px }
+nav a::after {
   content: "";
   margin-left: auto;
   width: 23px;
   height: 23px;
   background: url(arrow-up-right.svg) center / contain no-repeat;
 }
-a:first-child { background: var(--ink); color: var(--paper) }
-a:first-child img, a:first-child::after { filter: invert(1) }
+nav a:first-child { background: var(--ink); color: var(--paper) }
+nav a:first-child img, nav a:first-child::after { filter: invert(1) }
+footer, .languages { display: flex; align-items: center; justify-content: center }
+footer { flex-wrap: wrap; gap: 0 8px }
+.languages { font-size: .82rem; gap: 6px }
+.languages::before { content: ""; height: 16px; width: 1px; background: currentColor; margin-right: 8px }
+.languages a, .languages strong { color: inherit; padding: 14px 5px; text-underline-offset: 3px }
 button:not([hidden]) {
   display: inline-flex;
   align-items: center;
