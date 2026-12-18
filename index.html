@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9640f">
+  <title>Luís Henrique | Visual Designer</title>
+  <meta name="description" content="Explore Luís Henrique’s design portfolio, request a quote, chat on WhatsApp or join the MEBRIFA community.">
+  <link rel="canonical" href="https://design.wired.rs/">
+  <meta property="og:image" content="https://design.wired.rs/portrait.jpg">
+  <link rel="icon" href="portrait.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="portrait">
+        <img src="portrait.jpg" width="400" height="400" alt="">
+        <img class="sticker" src="asterisk.svg" alt="">
+      </div>
+      <h1>Luís Henrique</h1>
+      <p>Visual Designer</p>
+    </header>
+    <nav aria-label="Profile links">
+      <a href="https://wa.me/5541997512882" target="_blank" rel="noopener">
+        <img src="whatsapp-logo.svg" alt="">Chat on WhatsApp
+      </a>
+      <a href="https://mebrifa.wired.rs" target="_blank" rel="noopener">
+        <img src="users-three.svg" alt="">MEBRIFA Community
+      </a>
+      <a href="https://forms.gle/G2gKKVPKXBArfzhG9" target="_blank" rel="noopener">
+        <img src="note-pencil.svg" alt="">Request a quote
+      </a>
+      <a href="https://www.behance.net/lushesantos4" target="_blank" rel="noopener">
+        <img src="behance-logo.svg" alt="">View portfolio
+      </a>
+    </nav>
+    <button type="button" hidden><img src="share-network.svg" alt=""><span>Share profile</span></button>
+  </main>
+  <script>
+    const button = document.querySelector('button');
+    const label = button.querySelector('span');
+    const icon = button.querySelector('img');
+    const url = document.querySelector('[rel=canonical]').href;
+    let reset;
+    button.hidden = false;
+    button.onclick = async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({title: document.title, url});
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        icon.src = 'check.svg';
+        label.textContent = 'Link copied';
+        clearTimeout(reset);
+        reset = setTimeout(() => {
+          icon.src = 'share-network.svg';
+          label.textContent = 'Share profile';
+        }, 2400);
+      } catch {
+        window.prompt('Copy profile link', url);
+      }
+    };
+  </script>
+</body>
+</html>
