@@ -1,4 +1,5 @@
-const button = document.querySelector('button');
+const button = document.querySelector('footer button');
+const dialog = document.querySelector('dialog');
 const label = button.querySelector('span');
 const initialLabel = label.textContent;
 const icon = button.querySelector('img');
@@ -14,6 +15,11 @@ button.onclick = async () => {
       if (error.name === 'AbortError') return;
     }
   }
+  if (dialog.showModal) dialog.showModal();
+  else window.prompt(button.dataset.prompt, url);
+};
+document.querySelector('#copy').onclick = async () => {
+  dialog.close();
   try {
     await navigator.clipboard.writeText(url);
     icon.src = 'check.svg';
