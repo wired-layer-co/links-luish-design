@@ -4,7 +4,7 @@
 @font-face{font-family:Poppins;src:url(poppins-800.woff2);font-weight:800;font-display:swap}
 
 * { box-sizing: border-box }
-html { background: #f25c05 }
+html { background: #f25c05; overscroll-behavior-y: none }
 body {
   --ink: #261306;
   --paper: #fff4dc;
@@ -124,6 +124,26 @@ button:not([hidden]) {
   cursor: pointer;
 }
 button img { width: 20px }
+@media (max-width: 480px) {
+  body { padding: 16px clamp(12px, 4vw, 20px) }
+  nav a { gap: 10px; padding-inline: 12px }
+  footer { gap: 0 }
+  footer button:not([hidden]) { padding-inline: 4px }
+  .languages { gap: 2px }
+  .languages::before { margin-inline: 6px }
+}
+@media (max-height: 680px) {
+  body { padding-block: 14px }
+  .portrait { width: clamp(76px, 15svh, 102px) }
+  h1 { margin: 18px 0 4px; font-size: min(9vw, 2.25rem) }
+  nav { gap: 11px; margin: 18px 0 12px }
+  nav a { min-height: clamp(48px, 8.5svh, 56px); padding-block: 8px }
+}
+@media (max-width: 350px) {
+  nav a { font-size: .875rem; gap: 8px; padding-inline: 10px }
+  nav a img { width: 24px }
+  footer button:not([hidden]) { font-size: .8125rem }
+}
 :focus-visible { outline: 3px solid white; outline-offset: 6px }
 @media (prefers-reduced-motion: no-preference) {
   a, a::after { transition: transform .18s ease }
